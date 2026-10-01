@@ -11,7 +11,10 @@ from src.feature.summariser.prompts import CHUNK_SUMMARY_PROMPT, FINAL_SUMMARY_P
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant")
+llm = ChatGroq(
+    model="qwen/qwen3.8-27b",
+    max_tokens=900
+)
 
 
 def _get_chunks_for_paper(paper_id: str) -> list[dict]:
@@ -22,7 +25,7 @@ def _get_chunks_for_paper(paper_id: str) -> list[dict]:
     results = retrieve_by_source(
         source=paper_id,    # e.g. 'retrieval_augmented_generation_for_llm_a_survey.pdf'
         query="methodology findings results limitations conclusions",
-        n_results=30
+        n_results=15
     )
     return results
 

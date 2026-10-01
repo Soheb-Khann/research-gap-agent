@@ -109,7 +109,7 @@ def run_gap_agent(summaries: List[dict], analysis: dict = None) -> List[dict]:
 
     print(f"[gap_agent] Analysing {len(summaries)} summaries...")
 
-    llm    = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
+    llm    = ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
     prompt = build_gap_prompt(summaries, analysis)   # ← pass analysis through
     time.sleep(2.5)
 

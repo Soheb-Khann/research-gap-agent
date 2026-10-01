@@ -36,7 +36,7 @@ def run_rag(question: str, n_results: int = 5) -> dict:
     print(f"[run_rag] Retrieved {len(chunks)} chunks from: {unique_sources}")
 
     # Step 2: Generate
-    llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0)
+    llm = ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
     prompt = build_rag_prompt(question, chunks)
     time.sleep(2.5)
     response = llm.invoke([

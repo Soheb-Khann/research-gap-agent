@@ -9,7 +9,7 @@ from src.feature.cross_paper.prompts import CROSS_PAPER_PROMPT
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant")
+llm = ChatGroq(model="qwen/qwen3.8-27b")
 
 
 def _format_summaries_for_prompt(summaries: list[dict]) -> str:

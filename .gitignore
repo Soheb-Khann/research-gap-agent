@@ -3,6 +3,9 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Pdfs
+test_pdfs/
+
 # C extensions
 *.so
 
@@ -222,3 +225,4 @@ __marimo__/
 
 # Vector Database
 chroma_db/
+project_context.md

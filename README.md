@@ -1,10 +1,10 @@
-# 🔬 Research Gap Agent
+# Research Gap Agent
 
 An AI-powered research assistant that analyses multiple academic papers and identifies **research gaps, recurring limitations, contradictions, and potential future research directions**.
 
 Instead of reading papers one by one and manually comparing them, the agent creates structured paper summaries, performs cross-paper analysis, and ranks the most important research gaps.
 
-## ✨ What It Does
+## What It Does
 
 Upload multiple research papers in PDF format and the agent:
 
@@ -27,7 +27,7 @@ Upload multiple research papers in PDF format and the agent:
 
 The pipeline is orchestrated using LangGraph with error handling between major stages.
 
-## 🧠 Architecture
+## Architecture
 
 ```text
                  ┌─────────────────┐
@@ -50,7 +50,7 @@ The pipeline is orchestrated using LangGraph with error handling between major s
                          ↓
                 ┌───────────────────┐
                 │ Cross-Paper       │
-                │ Analysis           │
+                │ Analysis          │
                 └────────┬──────────┘
                          ↓
                 ┌───────────────────┐
@@ -59,25 +59,25 @@ The pipeline is orchestrated using LangGraph with error handling between major s
                 └────────┬──────────┘
                          ↓
                 ┌───────────────────┐
-                │ Gap Ranking +      │
+                │ Gap Ranking +     │
                 │ Report Generation │
                 └───────────────────┘
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Python**
-* **LangGraph** — workflow orchestration
-* **LangChain / Groq** — LLM-based analysis
-* **ChromaDB** — vector storage and semantic retrieval
-* **Sentence Transformers** — local embeddings
-* **PyMuPDF / PyMuPDF4LLM** — PDF extraction
-* **Streamlit** — web interface
-* **python-docx** — Word report generation
+* **LangGraph**: workflow orchestration
+* **LangChain / Groq**: LLM-based analysis
+* **ChromaDB**: vector storage and semantic retrieval
+* **Sentence Transformers**: local embeddings
+* **PyMuPDF / PyMuPDF4LLM**: PDF extraction
+* **Streamlit**: web interface
+* **python-docx**: Word report generation
 
 The embedding layer uses `sentence-transformers/all-mpnet-base-v2` and persists vectors locally in ChromaDB.
 
-## 🔍 Key Features
+## Key Features
 
 ### Paper Summarisation
 
@@ -105,9 +105,9 @@ At least two papers are required for cross-paper analysis.
 
 Gaps are classified as:
 
-* **Methodology** — research design or evaluation weaknesses
-* **Data** — dataset, domain, language, or realism limitations
-* **Theory** — untested concepts or theoretical limitations
+* **Methodology**: research design or evaluation weaknesses
+* **Data**: dataset, domain, language, or realism limitations
+* **Theory**: untested concepts or theoretical limitations
 
 Each gap also receives:
 
@@ -122,14 +122,14 @@ Gaps are then ranked by priority.
 
 ### RAG Question Answering
 
-The project also includes a RAG component that retrieves relevant paper chunks from ChromaDB and generates answers with source-paper and page references.
+The repo also includes a RAG component (`src/feature/rag`) that retrieves relevant paper chunks from ChromaDB and generates answers with source-paper and page references. It is not connected to the Streamlit app yet.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Soheb-Khann/research-gap-agent.git
 cd research-gap-agent
 ```
 
@@ -175,7 +175,7 @@ streamlit run app.py
 
 Then upload **two or more research papers** and click **Run Pipeline**.
 
-## 📄 Output
+## Output
 
 The generated report contains:
 
@@ -191,7 +191,7 @@ The generated report contains:
 
 Reports can be downloaded as **`.md`** or **`.docx`** files directly from the Streamlit interface.
 
-## ⚠️ Limitations
+## Limitations
 
 * LLM-generated findings should be **verified by a domain expert**.
 * Cross-paper analysis requires at least two papers.

@@ -4,6 +4,10 @@ An AI-powered research assistant that analyses multiple academic papers and iden
 
 Instead of reading papers one by one and manually comparing them, the agent creates structured paper summaries, performs cross-paper analysis, and ranks the most important research gaps.
 
+## Demo
+
+https://github.com/user-attachments/assets/e94232c9-2fa1-4f64-9cd0-5ea816fed534
+
 ## What It Does
 
 Upload multiple research papers in PDF format and the agent:
